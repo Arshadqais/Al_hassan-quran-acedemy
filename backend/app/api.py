@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 import os
 from urllib.parse import urlparse
 from livekit import api as livekit_api
-from typing import Literal
+from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, or_, and_, delete, func
@@ -48,12 +48,17 @@ class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+AccountPassword = Annotated[
+    str, Field(min_length=6, max_length=128, pattern=r"^(?:[0-9]{6}|[\s\S]{12,128})$")
+]
+
+
 class UserIn(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     email: str = Field(
         min_length=3, max_length=160, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$"
     )
-    password: str = Field(min_length=12, max_length=128)
+    password: AccountPassword
     role: Literal["admin", "teacher", "student", "parent"]
     level: str = Field(default="Level 1", max_length=80)
 
@@ -631,7 +636,7 @@ async def room_token(session_id: int, user=Depends(current_user), session=Depend
 
 class PasswordChangeIn(BaseModel):
     current_password: str = Field(min_length=1, max_length=128)
-    new_password: str = Field(min_length=12, max_length=128)
+    new_password: AccountPassword
 
 
 @router.post("/auth/password", status_code=204)

@@ -86,7 +86,7 @@ def main():
     except Exception as error:
         # Pydantic/provider errors can contain credential inputs. Do not echo them.
         safe = str(error) if isinstance(error, ValueError) and name == "has-admin" else {
-            "create-admin": "Could not create administrator. Use a valid email and a 12–128 character password; no existing account is replaced.",
+            "create-admin": "Could not create administrator. Use a valid email and a password of 6 digits or 12–128 characters; no existing account is replaced.",
             "configure-video": "Could not verify LiveKit. Check the URL, key, secret, and network.",
             "configure-whatsapp": "Could not verify the WhatsApp sender or approved template. Check credentials and Meta approval.",
             "download-quran": "Could not download all Quran editions. Check the internet connection; existing cached editions were kept.",

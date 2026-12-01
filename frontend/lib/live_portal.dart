@@ -1329,8 +1329,12 @@ class _LivePortalState extends State<LivePortal> {
                         onChanged: (v) => values[field.$1] = v,
                         validator: (v) => v == null || v.trim().isEmpty
                             ? 'Required'
-                            : field.$3 && v.length < 12
-                            ? 'Use at least 12 characters.'
+                            : field.$3 &&
+                                  field.$1 != 'Current password' &&
+                                  v.runes.length < 12 &&
+                                  !(v.length == 6 &&
+                                      RegExp(r'^[0-9]{6}$').hasMatch(v))
+                            ? 'Use 6 digits or 12–128 characters.'
                             : null,
                         decoration: InputDecoration(labelText: field.$1),
                       ),

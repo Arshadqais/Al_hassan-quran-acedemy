@@ -121,7 +121,7 @@ class Academy:
             self.status.config(text="Create your first administrator account to finish setup.")
             Form(self.root, "Create academy administrator", [
                 ("name", "Administrator name", False, ""), ("email", "Email", False, ""),
-                ("password", "Password (12–128 characters)", True, ""), ("confirm", "Confirm password", True, "")], self.create_admin)
+                ("password", "Password (6 digits or 12–128 characters)", True, ""), ("confirm", "Confirm password", True, "")], self.create_admin)
 
     def create_admin(self, values, form):
         self.work(lambda: self.runtime.helper("create-admin", values),

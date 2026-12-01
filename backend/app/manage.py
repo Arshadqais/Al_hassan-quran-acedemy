@@ -19,14 +19,14 @@ async def main():
     elif command == "create-admin":
         name = input("Admin name: ").strip()
         email = input("Admin email: ").strip().lower()
-        password = getpass.getpass("Password (12+ characters): ")
+        password = getpass.getpass("Password (6 digits or 12–128 characters): ")
         if password != getpass.getpass("Confirm password: "):
             raise SystemExit("Passwords do not match.")
         try:
             data = UserIn(name=name, email=email, password=password, role="admin")
         except ValueError:
             raise SystemExit(
-                "Invalid details. Use a name, valid email, and password of 12–128 characters."
+                "Invalid details. Use a name, valid email, and a password of 6 digits or 12–128 characters."
             ) from None
         async with Session() as session:
             if await session.scalar(select(User.id).where(User.email == data.email)):

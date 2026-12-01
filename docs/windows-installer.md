@@ -67,8 +67,8 @@ platforms are not part of the initial physical acceptance coverage.
 3. Open the **Al Hassan Academy** desktop shortcut.
 4. On first launch, the server window initializes a private local PostgreSQL
    cluster, generates a database password, and applies migrations.
-5. Enter the first administrator's name, email, and a matching 12–128 character
-   password in the setup form. No default admin password is supplied.
+5. Enter the first administrator's name and email, then choose and confirm a
+   password of six digits or 12–128 characters. No default admin password is supplied.
 6. The native Flutter app opens. Click Academy sign in and use that account.
 
 The small **Client Server** window stays in the taskbar. Keep it running or

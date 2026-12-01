@@ -54,7 +54,7 @@ async def test_account_creation_and_assignment_are_admin_only(client):
     data = {
         "name": "New learner",
         "email": "NEW@example.test",
-        "password": PASSWORD,
+        "password": "083719",
         "role": "student",
     }
     assert (
@@ -320,23 +320,23 @@ async def test_password_changes_revoke_sessions_and_do_not_echo_credentials(clie
     headers = await auth(client, 3)
     invalid = await client.post(
         "/api/auth/password",
-        json={"current_password": PASSWORD, "new_password": "short"},
+        json={"current_password": PASSWORD, "new_password": "abc123"},
         headers=headers,
     )
     assert (
         invalid.status_code == 422
-        and "short" not in invalid.text
+        and "abc123" not in invalid.text
         and PASSWORD not in invalid.text
     )
     wrong = await client.post(
         "/api/auth/password",
-        json={"current_password": "wrong", "new_password": "New-test-password-831!"},
+        json={"current_password": "wrong", "new_password": "038195"},
         headers=headers,
     )
     assert wrong.status_code == 400
     changed = await client.post(
         "/api/auth/password",
-        json={"current_password": PASSWORD, "new_password": "New-test-password-831!"},
+        json={"current_password": PASSWORD, "new_password": "038195"},
         headers=headers,
     )
     assert changed.status_code == 204
@@ -350,6 +350,6 @@ async def test_password_changes_revoke_sessions_and_do_not_echo_credentials(clie
     assert (
         await client.post(
             "/api/auth/login",
-            json={"email": "user3@example.test", "password": "New-test-password-831!"},
+            json={"email": "user3@example.test", "password": "038195"},
         )
     ).status_code == 200

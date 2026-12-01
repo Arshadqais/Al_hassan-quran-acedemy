@@ -36,9 +36,9 @@ def main():
     frontend = None
     try:
         assert runtime.prepare() is False
-        runtime.helper("create-admin", {"name": "CI administrator", "email": "installer@example.test", "password": "Test-only-installer-credential-879!"})
+        runtime.helper("create-admin", {"name": "CI administrator", "email": "installer@example.test", "password": "083719"})
         runtime.start_api()
-        token = request("/auth/login", {"email": "installer@example.test", "password": "Test-only-installer-credential-879!"})["token"]
+        token = request("/auth/login", {"email": "installer@example.test", "password": "083719"})["token"]
         user = request("/users", {"name": "Preserved student", "email": "preserved@example.test", "password": "Test-only-learner-credential-879!", "role": "student"}, token)
         assert user["name"] == "Preserved student"
         teacher = request("/users", {"name": "CI teacher", "email": "teacher@example.test", "password": "Test-only-teacher-credential-879!", "role": "teacher"}, token)
@@ -60,7 +60,7 @@ def main():
         assert runtime.prepare() is True
         assert list((data / "backups").glob("*.dump")), "Update must back up before migrations"
         runtime.start_api()
-        token = request("/auth/login", {"email": "installer@example.test", "password": "Test-only-installer-credential-879!"})["token"]
+        token = request("/auth/login", {"email": "installer@example.test", "password": "083719"})["token"]
         assert any(u["email"] == "preserved@example.test" for u in request("/users", token=token))
         runtime.stop()
         subprocess.run([str(install / "unins000.exe"), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], check=True)
